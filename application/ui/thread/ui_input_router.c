@@ -14,6 +14,10 @@
 #include "ui_input_router_priv.h"
 DBC_MODULE_NAME("ui_input_router")
 
+// CapsLock/NumLock are keyboard states, not command modifiers.
+#define UI_INPUT_ROUTER_LOCK_MODS_ \
+    ((unsigned)(NCKEY_MOD_CAPSLOCK | NCKEY_MOD_NUMLOCK))
+
 UI_Signal UI_InputRouter_route(UI_Input const * const input) {
     DBC_REQUIRE(100, input != (UI_Input const *)0);
 
@@ -78,10 +82,14 @@ UI_Signal UI_InputRouter_route(UI_Input const * const input) {
     if (id == NCKEY_ENTER) {
         return UI_KEY_ENTER_SIG;
     }
-    if (id == 'j' && modifiers == 0U) {
+    if (((id == 'j') || (id == 'J'))
+        && ((modifiers & ~UI_INPUT_ROUTER_LOCK_MODS_) == 0U))
+    {
         return UI_KEY_J_SIG;
     }
-    if (id == 'k' && modifiers == 0U) {
+    if (((id == 'k') || (id == 'K'))
+        && ((modifiers & ~UI_INPUT_ROUTER_LOCK_MODS_) == 0U))
+    {
         return UI_KEY_K_SIG;
     }
     if (id == 0x0EU

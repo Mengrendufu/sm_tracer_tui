@@ -40,6 +40,11 @@ int main(void) {
     failed += expectRoute_(NCKEY_ENTER, 0U, UI_KEY_ENTER_SIG);
     failed += expectRoute_('j', 0U, UI_KEY_J_SIG);
     failed += expectRoute_('k', 0U, UI_KEY_K_SIG);
+    failed += expectRoute_('j', NCKEY_MOD_NUMLOCK, UI_KEY_J_SIG);
+    failed += expectRoute_('k', NCKEY_MOD_NUMLOCK, UI_KEY_K_SIG);
+    failed += expectRoute_('J', NCKEY_MOD_CAPSLOCK, UI_KEY_J_SIG);
+    failed += expectRoute_('K', NCKEY_MOD_CAPSLOCK, UI_KEY_K_SIG);
+    failed += expectRoute_('J', NCKEY_MOD_SHIFT, UI_INPUT_SIG);
     failed += expectRoute_(0x0EU, 0U, UI_KEY_CTRL_N_SIG);
     failed += expectRoute_('n', NCKEY_MOD_CTRL, UI_KEY_CTRL_N_SIG);
     failed += expectRoute_(0x10U, 0U, UI_KEY_CTRL_P_SIG);
