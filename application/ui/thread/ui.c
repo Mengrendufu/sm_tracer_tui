@@ -65,6 +65,11 @@ static void UI_onTick_(void) {
 static void UI_routeInput_(uint32_t r, ncinput const *ni) {
     DBC_REQUIRE(500, ni != (ncinput const *)0);
 
+    // Kitty-capable terminals report key-up as a separate ncinput.
+    if (ni->evtype == NCTYPE_RELEASE) {
+        return;
+    }
+
     UI_Input input = {
         .id = r,
         .modifiers = ni->modifiers,
